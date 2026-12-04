@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #030b08;
+    color: #faf7ef;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', sans-serif;
+  }
+
+  h1, h2, h3, .font-serif {
+    font-family: 'Cinzel', 'Noto Sans Tamil', serif;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #030b08;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1b4d3c;
+    border-radius: 4px;
+    border: 1px solid rgba(230, 200, 117, 0.2);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #e6c875;
+  }
+}
+
+/* Cosmic background canvas and stars */
+.cosmic-gradient {
+  background: radial-gradient(circle at 50% 20%, rgba(14, 52, 40, 0.7) 0%, rgba(6, 26, 19, 0.95) 45%, #030b08 100%);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #fff2be 0%, #e6c875 40%, #c59f33 80%, #fef0b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-border-gradient {
+  border-image: linear-gradient(135deg, #fef0b8, #e6c875, #75591c) 1;
+}
+
+/* Glassmorphism cards */
+.glass-panel {
+  background: rgba(10, 39, 29, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(230, 200, 117, 0.15);
+}
+
+.glass-panel:hover {
+  border-color: rgba(230, 200, 117, 0.35);
+}
+
+.glass-panel-gold {
+  background: linear-gradient(145deg, rgba(14, 52, 40, 0.8) 0%, rgba(7, 27, 20, 0.9) 100%);
+  border: 1px solid rgba(230, 200, 117, 0.3);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6), 0 0 20px -5px rgba(230, 200, 117, 0.15);
+}
+
+/* Shimmer badge animation */
+.shimmer-badge {
+  background: linear-gradient(90deg, rgba(230,200,117,0.1) 0%, rgba(230,200,117,0.3) 50%, rgba(230,200,117,0.1) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s infinite linear;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}

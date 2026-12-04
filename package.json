@@ -1,0 +1,15 @@
+{
+  "name": "astro-by-ramar",
+  "version": "1.0.0",
+  "description": "Premium Astrology Consultation and Horoscope Booking Website for Astro by Ramar",
+  "scripts": {
+    "start": "node server/index.js",
+    "server": "cd server && npm start",
+    "client": "cd client && npm run dev",
+    "build": "cd client && npm run build",
+    "dev": "node server/index.js"
+  },
+  "keywords": ["astrology", "vedic", "tamil", "jathagam", "horoscope", "consultation", "booking", "razorpay"],
+  "author": "Astro by Ramar",
+  "license": "ISC"
+}
