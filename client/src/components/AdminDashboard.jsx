@@ -61,6 +61,7 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
   // Customer Birth Details Modal
   const [selectedBooking, setSelectedBooking] = useState(null);
   const [editStatus, setEditStatus] = useState('');
+  const [editPaymentStatus, setEditPaymentStatus] = useState('');
   const [editMeetLink, setEditMeetLink] = useState('');
   const [editNotes, setEditNotes] = useState('');
   const [savingBooking, setSavingBooking] = useState(false);
@@ -177,6 +178,7 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
   const handleOpenBookingDetails = (b) => {
     setSelectedBooking(b);
     setEditStatus(b.status || 'SCHEDULED');
+    setEditPaymentStatus(b.paymentStatus || 'PENDING');
     setEditMeetLink(b.meetingLink || '');
     setEditNotes(b.consultationNotes || '');
   };
@@ -195,6 +197,7 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
         },
         body: JSON.stringify({
           status: editStatus,
+          paymentStatus: editPaymentStatus,
           meetingLink: editMeetLink,
           consultationNotes: editNotes
         })
@@ -538,6 +541,7 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
                     >
                       <option value="ALL">All Bookings</option>
                       <option value="CONFIRMED">Confirmed / Paid Only</option>
+                      <option value="UNDER_VERIFICATION">Under Verification (UPI UTR)</option>
                       <option value="PENDING">Pending Only</option>
                       <option value="SCHEDULED">Scheduled</option>
                       <option value="COMPLETED">Completed</option>
@@ -958,6 +962,13 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
                     {selectedBooking.consultationDate} • {selectedBooking.slotTime}
                   </span>
                 </div>
+                <div className="flex justify-between">
+                  <span className="text-astro-creamMuted">Payment Info:</span>
+                  <span className="font-semibold text-astro-cream">
+                    ₹{selectedBooking.amountPaid} ({selectedBooking.paymentMethod || 'N/A'})
+                    {selectedBooking.utrNumber ? ` • UTR: ${selectedBooking.utrNumber}` : ''}
+                  </span>
+                </div>
 
                 {selectedBooking.additionalQuestions && (
                   <div className="pt-2 border-t border-astro-border">
@@ -971,19 +982,36 @@ export const AdminDashboard = ({ isOpen, onClose }) => {
 
               {/* Manage Status & Meeting Link */}
               <div className="space-y-3 pt-2">
-                <div>
-                  <label className="block text-xs text-astro-creamMuted mb-1">
-                    Booking Status
-                  </label>
-                  <select
-                    value={editStatus}
-                    onChange={(e) => setEditStatus(e.target.value)}
-                    className="w-full bg-astro-darkest border border-astro-border rounded-xl px-3 py-2 text-xs text-astro-cream outline-none"
-                  >
-                    <option value="SCHEDULED">SCHEDULED</option>
-                    <option value="COMPLETED">COMPLETED</option>
-                    <option value="CANCELLED">CANCELLED</option>
-                  </select>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs text-astro-creamMuted mb-1">
+                      Booking Status
+                    </label>
+                    <select
+                      value={editStatus}
+                      onChange={(e) => setEditStatus(e.target.value)}
+                      className="w-full bg-astro-darkest border border-astro-border rounded-xl px-3 py-2 text-xs text-astro-cream outline-none"
+                    >
+                      <option value="SCHEDULED">SCHEDULED</option>
+                      <option value="COMPLETED">COMPLETED</option>
+                      <option value="CANCELLED">CANCELLED</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs text-astro-creamMuted mb-1">
+                      Payment Status
+                    </label>
+                    <select
+                      value={editPaymentStatus}
+                      onChange={(e) => setEditPaymentStatus(e.target.value)}
+                      className="w-full bg-astro-darkest border border-astro-border rounded-xl px-3 py-2 text-xs text-astro-cream outline-none"
+                    >
+                      <option value="PENDING">PENDING</option>
+                      <option value="UNDER_VERIFICATION">UNDER_VERIFICATION</option>
+                      <option value="CONFIRMED">CONFIRMED</option>
+                      <option value="FAILED">FAILED</option>
+                    </select>
+                  </div>
                 </div>
 
                 <div>

@@ -1,0 +1,19 @@
+services:
+  astro-by-ramar:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: astro-by-ramar
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./server/.env
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+    volumes:
+      - astro_data:/app/server/data
+
+volumes:
+  astro_data:

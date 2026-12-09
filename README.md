@@ -138,6 +138,23 @@ To run frontend and backend in development mode with hot module replacement:
 
 ---
 
+### Docker Deployment
+
+Build and run the entire full-stack application in a single container (with persistent database volume):
+
+```bash
+# Option 1: Using Docker Compose (Recommended)
+docker compose up -d --build
+
+# Option 2: Using Docker CLI directly
+docker build -t astro-by-ramar .
+docker run -d -p 5000:5000 --env-file server/.env -v astro_data:/app/server/data --name astro-by-ramar astro-by-ramar
+```
+
+The containerized app will be available at **`http://localhost:5000`** with health checks at `/api/health`.
+
+---
+
 ## ⚙️ Environment Variables
 
 Create or edit `server/.env`:

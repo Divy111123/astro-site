@@ -83,9 +83,17 @@ export const ConfirmationModal = ({ booking, onClose, onBookAnother }) => {
               </p>
             </div>
             
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-300 text-xs font-bold">
+            <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
+              booking.paymentStatus === 'CONFIRMED'
+                ? 'bg-emerald-950 border border-emerald-500/40 text-emerald-300'
+                : 'bg-amber-950 border border-amber-500/40 text-amber-300'
+            }`}>
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>{t('confirmation.paymentVerified')}</span>
+              <span>
+                {booking.paymentStatus === 'CONFIRMED'
+                  ? t('confirmation.paymentVerified')
+                  : `UNDER VERIFICATION (₹${booking.amountPaid} • UTR: ${booking.utrNumber || 'Submitted'})`}
+              </span>
             </div>
           </div>
 

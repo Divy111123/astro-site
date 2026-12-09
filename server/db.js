@@ -443,7 +443,7 @@ const db = {
 
     const totalBookings = bookings.length;
     const confirmedBookings = bookings.filter(b => b.paymentStatus === "CONFIRMED");
-    const pendingBookings = bookings.filter(b => b.paymentStatus === "PENDING");
+    const pendingBookings = bookings.filter(b => b.paymentStatus === "PENDING" || b.paymentStatus === "UNDER_VERIFICATION");
     const totalRevenue = confirmedBookings.reduce((sum, b) => sum + (b.amountPaid || 0), 0);
 
     const todayStr = new Date().toISOString().split('T')[0];
